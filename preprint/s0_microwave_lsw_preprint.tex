@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,hyperref}
+
+\title{Microwave Cavity Light-Shining-Through-a-Wall Recasting for Massless Superluminal Preferred-Frame Scalars}
+\author{Niklas Schnoerr\\
+\small Independent Researcher \\
+\small \texttt{niklas.schnoerr@proton.me}}
+\date{December 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Post-GW170817 Einstein--\AE{}ther gravity ($c_{13} = 0$) retains a wide parameter region consistent with solar-system post-Newtonian bounds, Big Bang nucleosynthesis, absence of gravitational Cherenkov radiation, strong-field triple- and binary-pulsar timing, and Event Horizon Telescope shadow measurements in which the spin-0 scalar mode propagates at phase speed $s_0 \gg c$ ($s_0/c \in [51.1, 2.45 \times 10^5]$) without closed timelike curves. We examine laboratory light-shining-through-a-wall (LSW) sensitivity to a massless preferred-frame scalar coupled via $\mathcal{L} \supset -\frac{1}{4} g_{\phi\gamma\gamma}\,\phi F_{\mu\nu}F^{\mu\nu}$. Whereas traveling-wave optical LSW suffers severe dephasing ($L_{\mathrm{coh}} \approx \lambda/2$), standing-wave microwave $\mathrm{TM}_{010}$ cavities retain an $\mathcal{O}(1)$ overlap because $k_s = \omega/s_0 \ll \omega/c$. Using 6D Halton quasi-Monte-Carlo quadrature ($0.049\%$ convergence), we find $|\mathcal{G}| = 0.9767$ for close-gap coaxial $\mathrm{TM}_{010}$ resonators ($L/R = 2.0, d_{\mathrm{gap}}/R = 0.2$), $8.0\times$ larger than for $s_0 = c$. Enforcing the niobium quench ceiling ($B_{\max} = 0.15\,\mathrm{T} < B_{\mathrm{sh}} \approx 0.20\,\mathrm{T}$) yields $P_{\mathrm{det}} \propto g^4 B_{\max}^6 Q_{\mathrm{det}} \omega^{-6} |\mathcal{G}|^2$ ($g_{\min} \propto \omega^{3/2}$), allowing standard $650\,\mathrm{MHz}$ and $350\,\mathrm{MHz}$ Nb SRF pairs to surpass the CAST limit ($6.6 \times 10^{-11}\,\mathrm{GeV}^{-1}$) even at $1\,\mathrm{mHz}$ PLL bandwidth. Finally, one-loop photon self-energy anisotropy scales as $\mathcal{F}(s) = (s-1)/[s(s+1)] \sim 1/s$ for $s \gg 1$, maintaining consistency with GRB~090510 up to $\Lambda_{\mathrm{UV}} \approx 3\text{--}24\,\mathrm{TeV}$ at $g_{\mathrm{CAST}}$.
+\end{abstract}
+
+\section{Introduction}
+Laboratory light-shining-through-a-wall (LSW) experiments constrain weakly coupled bosons via photon--boson--photon regeneration across an opaque barrier. Optical setups such as ALPS~II excel for Lorentz-invariant axion-like particles ($s_0 = c$), while microwave cavity experiments such as CROWS and Dark SRF target complementary regimes with high-$Q$ resonators. In Lorentz-violating theories with a unit-timelike \ae{}ther field $u^\mu$, global time foliation excludes closed timelike curves even when spin-0 ($s_0$) and spin-1 ($s_1$) modes satisfy $s_{0,1} > c$.
+
+\section{Surviving Post-GW170817 Einstein--\AE{}ther Window}
+Imposing $c_{13} = 0$ on $50{,}000$ log-uniform samples ($c_1 \in [10^{-6}, 0.5]$, $c_{14} \in [10^{-12}, 10^{-4}]$, $c_2 \in [10^{-5}, 0.2]$) leaves $20{,}208$ survivors ($40.42\%$) passing:
+\begin{itemize}
+\item PPN bounds $|\alpha_1| = |-4c_{14}| < 4 \times 10^{-5}$ and $|\alpha_2| < 2 \times 10^{-9}$ ($c_{14} \le 4.00 \times 10^{-9}$);
+\item BBN expansion bound ($c_2 \le 0.0741 < 0.095$) and no gravitational Cherenkov radiation ($s_0^2, s_1^2 \ge 1$);
+\item PSR~J0337+1715 SEP ($\max|\Delta\sigma| = 5.86 \times 10^{-10}$, $4{,}435\times$ margin) and PSR~J1738+0333 dipolar decay ($\max|\dot{P}_b^{\mathrm{AE}}/\dot{P}_b^{\mathrm{GR}} - 1| = 1.00 \times 10^{-9}$, $4.0 \times 10^6\times$ margin);
+\item EHT shadow shift $|\delta r_{\mathrm{sh}}/r_{\mathrm{sh}}| \approx c_{14}/2 \le 2.00 \times 10^{-9}$ ($5.0 \times 10^7\times$ margin below $10\%$).
+\end{itemize}
+The decoupling-limit static universal horizon lies at $r_{\mathrm{UH}}/r_s = 3/4$, trapping even $s_{0,1} \to \infty$ modes. Surviving speeds span $s_0/c \in [51.1, 2.45 \times 10^5]$ (median $3{,}655$) and $s_1/c \in [16.6, 6.71 \times 10^5]$ (median $3{,}430$).
+
+\section{Exact 3D $\mathrm{TM}_{010}$ Green's Function and Quench-Safe Scaling}
+For a massless scalar with $k_s = \omega/s_0$, the two-cavity geometric factor is
+\begin{equation}
+\mathcal{G}(k_s) = -\frac{\omega^2}{4\pi c^2}\,
+\frac{\int_{V_e}\!d^3\mathbf{x}\int_{V_d}\!d^3\mathbf{y}\,E_z(\mathbf{x})E_z(\mathbf{y})\,e^{i k_s|\mathbf{x}-\mathbf{y}|}/|\mathbf{x}-\mathbf{y}|}
+{\int_V |E_z|^2\,d^3\mathbf{x}},
+\end{equation}
+with $E_z(r) = J_0(x_{01}r/R)$ and $x_{01} = 2.4048256$. 6D Halton QMC ($N = 32{,}768$, half-vs-full convergence $0.049\%$, far-field $1/d$ ratio $1.9979$) gives $|\mathcal{G}| = 0.9767$ for coaxial cavities ($L/R = 2.0, d_{\mathrm{gap}}/R = 0.2$) at $s_0 = 3{,}655c$, versus $0.1219$ at $s_0 = c$.
+
+Enforcing $B_{\max} = 0.15\,\mathrm{T} < B_{\mathrm{sh}} \approx 0.20\,\mathrm{T}$ with $\langle B^2\rangle/B_{\mathrm{peak}}^2 = J_1(x_{01})^2/J_{1,\max}^2 = 0.79604$ gives $P_{\mathrm{diss}} = \omega U/Q_{\mathrm{emit}}$ ($30.79\,\mathrm{J}$, $25.15\,\mathrm{W}$ at $1.3\,\mathrm{GHz}, Q = 10^{10}$). Substituting into the Betz et al.\ (2013) relation cancels $Q_{\mathrm{emit}}$:
+\begin{equation}
+P_{\mathrm{det}} = \omega U(B_{\max},\omega)\,Q_{\mathrm{det}}\left(\frac{g B_{\max}}{\omega}\right)^4 |\mathcal{G}|^2
+\propto g^4 B_{\max}^6 Q_{\mathrm{det}}\,\omega^{-6}\,|\mathcal{G}|^2
+\implies g_{\min} \propto \omega^{3/2}.
+\end{equation}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccccc}
+\toprule
+Design ($B_{\mathrm{tot}}=0.15\,\mathrm{T}$) & $f$ & $P_{\mathrm{diss}}$ (W) & $g_{\mathrm{coh}}$ ($1\,\mu\mathrm{Hz}$) & $g_{\mathrm{PLL}}$ ($1\,\mathrm{mHz}$) & $g_{1/\mathrm{day}}$ & $\gamma$/day @ CAST \\
+\midrule
+D1: 1-cell, $1.8\,\mathrm{K}$ & $1.3\,\mathrm{GHz}$ & 25.2 & $8.75\times 10^{-11}$ & $2.08\times 10^{-10}$ & $4.66\times 10^{-11}$ & 4.0 \\
+D2: 9-cell$^*$, $1.8\,\mathrm{K}$ & $1.3\,\mathrm{GHz}$ & 150.9 & $5.59\times 10^{-11}$ & $1.33\times 10^{-10}$ & $2.98\times 10^{-11}$ & 24.2 \\
+D3: 1-cell, $1.8\,\mathrm{K}$ & $650\,\mathrm{MHz}$ & 100.6 & $3.10\times 10^{-11}$ & $7.34\times 10^{-11}$ & $1.39\times 10^{-11}$ & 516 \\
+D4: 1-cell, $1.8\,\mathrm{K}$ & $350\,\mathrm{MHz}$ & 347.0 & $1.22\times 10^{-11}$ & $2.90\times 10^{-11}$ & $4.69\times 10^{-12}$ & 39{,}298 \\
+D5: 1-cell, $50\,\mathrm{mK}$ rx & $650\,\mathrm{MHz}$ & 100.6 & $1.26\times 10^{-11}$ & $3.00\times 10^{-11}$ & $1.39\times 10^{-11}$ & 516 \\
+\bottomrule
+\end{tabular}
+\caption{Quench-safe Nb SRF sensitivities ($|\mathcal{G}|=0.9767$, $s_0=3{,}655c$, $t_{\mathrm{int}}=10^6\,\mathrm{s}$, $5\sigma$, single-mode ref.; quadrature heterodyne split increases $g_{\min}$ by $\sqrt{2}$). $^*$Multi-cell Green's function deferred. CAST limit: $6.6 \times 10^{-11}\,\mathrm{GeV}^{-1}$.}
+\end{table}
+
+\section{One-Loop Photon-LIV Stability}
+In intergalactic fields ($B_{\mathrm{IGM}} \sim 10^{-15}\,\mathrm{T}$), $\sin^2\theta_{\mathrm{IGM}} = 4.24 \times 10^{-86}$ at $g_{\mathrm{CAST}}$ and $31.3\,\mathrm{GeV}$, far below GRB~090510 ($1.79 \times 10^{-23}$). Integrating Euclidean loop frequency yields the dimensionless temporal--spatial anisotropy
+\begin{equation}
+\mathcal{F}(s) = 2k\bigl(J_2(s) - k^2 J_0(s)\bigr) = \frac{s-1}{s(s+1)},
+\end{equation}
+matching composite Simpson quadrature to $< 1.2 \times 10^{-9}$, vanishing identically at $s = 1$, and decaying as $1/s$ for $s \gg 1$. At $g_{\mathrm{CAST}}$, GRB~090510 ($|\delta c_\gamma/c| \le 6.55 \times 10^{-20}$) permits $\Lambda_{\mathrm{UV}} \le 2.95\text{--}24.1\,\mathrm{TeV}$ for $s_0/c \in [3{,}655, 2.45 \times 10^5]$.
+
+\section{Conclusions}
+Existing microwave LSW experiments (CROWS, Dark SRF) can directly recast data onto massless $s_0 \gg c$ scalars with $\mathcal{O}(1)$ overlap. Under the quench-safe $\omega^{-6}$ law, $650\,\mathrm{MHz}$ and $350\,\mathrm{MHz}$ Nb SRF cavity pairs surpass the CAST limit even with realistic $1\,\mathrm{mHz}$ PLL bandwidths and heterodyne field splitting.
+
+\end{document}

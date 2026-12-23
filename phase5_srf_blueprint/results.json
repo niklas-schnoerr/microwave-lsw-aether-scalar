@@ -1,0 +1,887 @@
+{
+  "metadata": {
+    "script": "srf_engineering_audit.py",
+    "runtime_s": 0.0002756249741651118,
+    "phase4_link_file": "phase4_s0_qft_cavity/results.json",
+    "G_geom_coaxial_L2_gap0p2_at_3655c": 0.976723406198464,
+    "s0_over_c": 3655.0,
+    "cast_limit_GeVinv": 6.6e-11,
+    "nb_superheating_field_T": 0.2,
+    "B_max_operating_T": 0.15,
+    "tm010_constants": {
+      "x_01": 2.404825557695773,
+      "J1_at_x01": 0.5191474972894666,
+      "J1_max": 0.5818652242748148,
+      "avg_B2_over_B_peak2": 0.79604336251453
+    },
+    "t_int_s": 1000000.0,
+    "snr_req": 5.0,
+    "pll_bw_Hz": 0.001,
+    "dicke_bw_Hz": 1.0,
+    "isolation_margin_dB": 20.0,
+    "cryo_efficiency_W_per_W_1p8K": 750.0,
+    "all_self_tests_passed": true
+  },
+  "phase4a_uncapped_1000W_audit": {
+    "phase4a_uncapped_P_emit_W": 1000.0,
+    "quench_capped_P_diss_W": 25.14928577925493,
+    "power_overestimate_factor": 39.762560606189346,
+    "phase4a_g_min_coh_GeVinv": 3.485569952328466e-11,
+    "quench_capped_g_min_coh_GeVinv": 8.752706970544863e-11,
+    "g_min_optimistic_bias_factor": 2.511126470062031,
+    "implied_B_peak_at_1000W_T": 0.9458634222969298
+  },
+  "omega_minus_6_scaling": {
+    "formula": "P_det = omega * U(B_max, omega) * Q_det * (g * B_max / omega)^4 * |G|^2 ~ g^4 * B_max^6 * Q_det * omega^-6 * |G|^2",
+    "g_min_scaling": "g_min ~ omega^(3/2) * B_max^(-3/2) * Q_det^(-1/4) * |G|^(-1/2)",
+    "P_det_650_over_1300": 64.0,
+    "g_min_1300_over_650": 2.82842712474619,
+    "P_det_350_over_1300": 2625.740771277276,
+    "g_min_1300_over_350": 7.158350543755778
+  },
+  "designs": [
+    {
+      "design_id": "D1_1300MHz_1cell_1p8K",
+      "name": "Single-cell 1.3 GHz Nb SRF (1.8 K, B_tot=0.15 T)",
+      "f_GHz": 1.3,
+      "L_over_R": 2.0,
+      "V_mult": 1.0,
+      "Q_emit": 10000000000.0,
+      "Q_det": 10000000000.0,
+      "T_sys_K": 1.8,
+      "T_sql_K": 0.06239015991553322,
+      "n_thermal_bose_einstein": 28.353591794703014,
+      "is_dilution_fridge_receiver": false,
+      "B_tot_T": 0.15,
+      "B_hetero_quad_per_mode_T": 0.10606601717798211,
+      "B_hetero_linear_worst_per_mode_T": 0.075,
+      "quench_safe": true,
+      "R_m": 0.08826348295016159,
+      "L_1cell_m": 0.17652696590032319,
+      "L_m": 0.17652696590032319,
+      "d_gap_m": 0.01765269659003232,
+      "V_eff_m3": 0.004320390988641451,
+      "U_stored_J": 30.789485746147168,
+      "U_stored_per_hetero_mode_J": 15.394742873073584,
+      "P_diss_W": 25.14928577925493,
+      "P_diss_per_hetero_mode_W": 12.574642889627466,
+      "cryo_efficiency_W_per_W": 750.0,
+      "cryo_wall_plug_W": 18861.9643344412,
+      "receiver_dr_wall_plug_overhead_W": 0.0,
+      "cryo_total_wall_plug_W": 18861.9643344412,
+      "G_geom_abs": 0.976723406198464,
+      "t_int_s": 1000000.0,
+      "snr_req": 5.0,
+      "pll_bw_Hz": 0.001,
+      "dicke_bw_Hz": 1.0,
+      "E_gamma_J": 8.613891189722102e-25,
+      "P_noise_coh_raw_1sigma_W": 2.4851682000000004e-29,
+      "P_noise_coh_W": 1.2425841000000002e-28,
+      "P_noise_pll_W": 3.9293959403104325e-27,
+      "P_noise_dicke_W": 1.2425841000000001e-25,
+      "P_1_photon_per_day_W": 9.969781469585767e-30,
+      "single_mode_ref_B0p15": {
+        "g_min_coherent_1uHz_GeVinv": 8.752706970544863e-11,
+        "g_min_pll_1mHz_GeVinv": 2.0755939163311574e-10,
+        "g_min_dicke_1Hz_GeVinv": 4.922008836819004e-10,
+        "g_min_1_photon_per_day_GeVinv": 4.658352522200917e-11,
+        "P_det_at_CAST_W": 4.0172788465663205e-29,
+        "photons_per_day_at_CAST": 4.029455268223883,
+        "below_CAST_coherent": false,
+        "below_CAST_pll_1mHz": false,
+        "below_CAST_dicke_1Hz": false,
+        "below_CAST_1_per_day": true
+      },
+      "heterodyne_split": {
+        "B1_quad_T": 0.10606601717798211,
+        "B2_quad_T": 0.10606601717798211,
+        "g_factor_quad_emitter_rx_full": 1.4142135623730951,
+        "g_factor_quad_both_cavities": 1.681792830507429,
+        "g_factor_linear_worst_case_2x": 2.0,
+        "quad_emitter_rx_full": {
+          "g_min_coherent_1uHz_GeVinv": 1.2378196905222072e-10,
+          "g_min_pll_1mHz_GeVinv": 2.9353330664546103e-10,
+          "g_min_dicke_1Hz_GeVinv": 6.960771651149658e-10,
+          "g_min_1_photon_per_day_GeVinv": 6.587905315211452e-11,
+          "P_det_at_CAST_W": 1.0043197116415801e-29,
+          "photons_per_day_at_CAST": 1.0073638170559707,
+          "below_CAST_coherent": false,
+          "below_CAST_1_per_day": true
+        },
+        "linear_worst_case_2x": {
+          "B1_T": 0.075,
+          "B2_T": 0.075,
+          "g_min_coherent_1uHz_GeVinv": 1.7505413941089726e-10,
+          "g_min_pll_1mHz_GeVinv": 4.151187832662315e-10,
+          "g_min_dicke_1Hz_GeVinv": 9.844017673638009e-10,
+          "g_min_1_photon_per_day_GeVinv": 9.316705044401834e-11,
+          "photons_per_day_at_CAST": 0.25184095426399267,
+          "below_CAST_coherent": false,
+          "below_CAST_1_per_day": false
+        }
+      },
+      "isolation_and_shielding": {
+        "isolation_margin_dB": 20.0,
+        "isolation_req_dB_vs_5sigma_coh": 313.0619986381384,
+        "isolation_req_dB_vs_1sigma_coh": 320.0516986814986,
+        "delta_Cu_300K_m": 1.8081119874935232e-06,
+        "delta_Cu_300K_um": 1.8081119874935232,
+        "delta_Cu_RRR100_m": 1.8020748688448897e-07,
+        "delta_Cu_RRR100_um": 0.18020748688448895,
+        "nb_lambda_L_m": 4e-08,
+        "nb_lambda_L_nm": 40.0,
+        "n_attenuation_lengths_required": 36.04259456235499,
+        "thickness_Cu_300K_mm": 0.06516904728856293,
+        "thickness_Cu_RRR100_mm": 0.006495145386878541,
+        "thickness_Nb_bulk_um": 1.4417037824941998
+      },
+      "notes": "Direct quench-capped replacement for Phase 4A's uncapped 1000 W single-cell baseline."
+    },
+    {
+      "design_id": "D2_1300MHz_9cell_TESLA_1p8K",
+      "name": "9-cell TESLA-length 1.3 GHz Nb SRF (V_mult=6.0, 1.8 K, B_tot=0.15 T)",
+      "f_GHz": 1.3,
+      "L_over_R": 2.0,
+      "V_mult": 6.0,
+      "Q_emit": 10000000000.0,
+      "Q_det": 10000000000.0,
+      "T_sys_K": 1.8,
+      "T_sql_K": 0.06239015991553322,
+      "n_thermal_bose_einstein": 28.353591794703014,
+      "is_dilution_fridge_receiver": false,
+      "B_tot_T": 0.15,
+      "B_hetero_quad_per_mode_T": 0.10606601717798211,
+      "B_hetero_linear_worst_per_mode_T": 0.075,
+      "quench_safe": true,
+      "R_m": 0.08826348295016159,
+      "L_1cell_m": 0.17652696590032319,
+      "L_m": 1.059161795401939,
+      "d_gap_m": 0.01765269659003232,
+      "V_eff_m3": 0.02592234593184871,
+      "U_stored_J": 184.73691447688302,
+      "U_stored_per_hetero_mode_J": 92.36845723844151,
+      "P_diss_W": 150.8957146755296,
+      "P_diss_per_hetero_mode_W": 75.4478573377648,
+      "cryo_efficiency_W_per_W": 750.0,
+      "cryo_wall_plug_W": 113171.7860066472,
+      "receiver_dr_wall_plug_overhead_W": 0.0,
+      "cryo_total_wall_plug_W": 113171.7860066472,
+      "G_geom_abs": 0.976723406198464,
+      "t_int_s": 1000000.0,
+      "snr_req": 5.0,
+      "pll_bw_Hz": 0.001,
+      "dicke_bw_Hz": 1.0,
+      "E_gamma_J": 8.613891189722102e-25,
+      "P_noise_coh_raw_1sigma_W": 2.4851682000000004e-29,
+      "P_noise_coh_W": 1.2425841000000002e-28,
+      "P_noise_pll_W": 3.9293959403104325e-27,
+      "P_noise_dicke_W": 1.2425841000000001e-25,
+      "P_1_photon_per_day_W": 9.969781469585767e-30,
+      "single_mode_ref_B0p15": {
+        "g_min_coherent_1uHz_GeVinv": 5.5924817623179224e-11,
+        "g_min_pll_1mHz_GeVinv": 1.3261864200553077e-10,
+        "g_min_dicke_1Hz_GeVinv": 3.1448836053247193e-10,
+        "g_min_1_photon_per_day_GeVinv": 2.976422221208507e-11,
+        "P_det_at_CAST_W": 2.410367307939793e-28,
+        "photons_per_day_at_CAST": 24.176731609343296,
+        "below_CAST_coherent": true,
+        "below_CAST_pll_1mHz": false,
+        "below_CAST_dicke_1Hz": false,
+        "below_CAST_1_per_day": true
+      },
+      "heterodyne_split": {
+        "B1_quad_T": 0.10606601717798211,
+        "B2_quad_T": 0.10606601717798211,
+        "g_factor_quad_emitter_rx_full": 1.4142135623730951,
+        "g_factor_quad_both_cavities": 1.681792830507429,
+        "g_factor_linear_worst_case_2x": 2.0,
+        "quad_emitter_rx_full": {
+          "g_min_coherent_1uHz_GeVinv": 7.908963555594195e-11,
+          "g_min_pll_1mHz_GeVinv": 1.8755108214772386e-10,
+          "g_min_dicke_1Hz_GeVinv": 4.447537046735014e-10,
+          "g_min_1_photon_per_day_GeVinv": 4.209296672581723e-11,
+          "P_det_at_CAST_W": 6.025918269849482e-29,
+          "photons_per_day_at_CAST": 6.044182902335824,
+          "below_CAST_coherent": false,
+          "below_CAST_1_per_day": true
+        },
+        "linear_worst_case_2x": {
+          "B1_T": 0.075,
+          "B2_T": 0.075,
+          "g_min_coherent_1uHz_GeVinv": 1.1184963524635845e-10,
+          "g_min_pll_1mHz_GeVinv": 2.6523728401106154e-10,
+          "g_min_dicke_1Hz_GeVinv": 6.289767210649439e-10,
+          "g_min_1_photon_per_day_GeVinv": 5.952844442417013e-11,
+          "photons_per_day_at_CAST": 1.511045725583956,
+          "below_CAST_coherent": false,
+          "below_CAST_1_per_day": true
+        }
+      },
+      "isolation_and_shielding": {
+        "isolation_margin_dB": 20.0,
+        "isolation_req_dB_vs_5sigma_coh": 320.84351114197483,
+        "isolation_req_dB_vs_1sigma_coh": 327.833211185335,
+        "delta_Cu_300K_m": 1.8081119874935232e-06,
+        "delta_Cu_300K_um": 1.8081119874935232,
+        "delta_Cu_RRR100_m": 1.8020748688448897e-07,
+        "delta_Cu_RRR100_um": 0.18020748688448895,
+        "nb_lambda_L_m": 4e-08,
+        "nb_lambda_L_nm": 40.0,
+        "n_attenuation_lengths_required": 36.93847429696902,
+        "thickness_Cu_300K_mm": 0.06678889817607107,
+        "thickness_Cu_RRR100_mm": 0.006656589622404078,
+        "thickness_Nb_bulk_um": 1.4775389718787608
+      },
+      "notes": "L_eff ~ 1.06 m (TESLA 9-cell scale). Uses |G_geom|=0.97672 baseline; multi-cell phased Green's function integral is deferred."
+    },
+    {
+      "design_id": "D3_650MHz_1cell_1p8K",
+      "name": "Single-cell 650 MHz PIP-II Nb SRF (1.8 K, B_tot=0.15 T)",
+      "f_GHz": 0.65,
+      "L_over_R": 2.0,
+      "V_mult": 1.0,
+      "Q_emit": 10000000000.0,
+      "Q_det": 10000000000.0,
+      "T_sys_K": 1.8,
+      "T_sql_K": 0.03119507995776661,
+      "n_thermal_bose_einstein": 57.20285104785135,
+      "is_dilution_fridge_receiver": false,
+      "B_tot_T": 0.15,
+      "B_hetero_quad_per_mode_T": 0.10606601717798211,
+      "B_hetero_linear_worst_per_mode_T": 0.075,
+      "quench_safe": true,
+      "R_m": 0.17652696590032319,
+      "L_1cell_m": 0.35305393180064637,
+      "L_m": 0.35305393180064637,
+      "d_gap_m": 0.03530539318006464,
+      "V_eff_m3": 0.03456312790913161,
+      "U_stored_J": 246.31588596917734,
+      "U_stored_per_hetero_mode_J": 123.15794298458867,
+      "P_diss_W": 100.59714311701973,
+      "P_diss_per_hetero_mode_W": 50.29857155850986,
+      "cryo_efficiency_W_per_W": 750.0,
+      "cryo_wall_plug_W": 75447.8573377648,
+      "receiver_dr_wall_plug_overhead_W": 0.0,
+      "cryo_total_wall_plug_W": 75447.8573377648,
+      "G_geom_abs": 0.976723406198464,
+      "t_int_s": 1000000.0,
+      "snr_req": 5.0,
+      "pll_bw_Hz": 0.001,
+      "dicke_bw_Hz": 1.0,
+      "E_gamma_J": 4.306945594861051e-25,
+      "P_noise_coh_raw_1sigma_W": 2.4851682000000004e-29,
+      "P_noise_coh_W": 1.2425841000000002e-28,
+      "P_noise_pll_W": 3.9293959403104325e-27,
+      "P_noise_dicke_W": 1.2425841000000001e-25,
+      "P_1_photon_per_day_W": 4.9848907347928835e-30,
+      "single_mode_ref_B0p15": {
+        "g_min_coherent_1uHz_GeVinv": 3.094549226305518e-11,
+        "g_min_pll_1mHz_GeVinv": 7.338332666136524e-11,
+        "g_min_dicke_1Hz_GeVinv": 1.7401929127874143e-10,
+        "g_min_1_photon_per_day_GeVinv": 1.3849364908980506e-11,
+        "P_det_at_CAST_W": 2.571058461802445e-27,
+        "photons_per_day_at_CAST": 515.770274332657,
+        "below_CAST_coherent": true,
+        "below_CAST_pll_1mHz": false,
+        "below_CAST_dicke_1Hz": false,
+        "below_CAST_1_per_day": true
+      },
+      "heterodyne_split": {
+        "B1_quad_T": 0.10606601717798211,
+        "B2_quad_T": 0.10606601717798211,
+        "g_factor_quad_emitter_rx_full": 1.4142135623730951,
+        "g_factor_quad_both_cavities": 1.681792830507429,
+        "g_factor_linear_worst_case_2x": 2.0,
+        "quad_emitter_rx_full": {
+          "g_min_coherent_1uHz_GeVinv": 4.376353485272432e-11,
+          "g_min_pll_1mHz_GeVinv": 1.0377969581655787e-10,
+          "g_min_dicke_1Hz_GeVinv": 2.461004418409502e-10,
+          "g_min_1_photon_per_day_GeVinv": 1.9585959684534257e-11,
+          "P_det_at_CAST_W": 6.427646154506113e-28,
+          "photons_per_day_at_CAST": 128.94256858316425,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        },
+        "linear_worst_case_2x": {
+          "B1_T": 0.075,
+          "B2_T": 0.075,
+          "g_min_coherent_1uHz_GeVinv": 6.189098452611036e-11,
+          "g_min_pll_1mHz_GeVinv": 1.467666533227305e-10,
+          "g_min_dicke_1Hz_GeVinv": 3.4803858255748286e-10,
+          "g_min_1_photon_per_day_GeVinv": 2.769872981796101e-11,
+          "photons_per_day_at_CAST": 32.23564214579106,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        }
+      },
+      "isolation_and_shielding": {
+        "isolation_margin_dB": 20.0,
+        "isolation_req_dB_vs_5sigma_coh": 319.082598551418,
+        "isolation_req_dB_vs_1sigma_coh": 326.0722985947782,
+        "delta_Cu_300K_m": 2.5570564950027125e-06,
+        "delta_Cu_300K_um": 2.5570564950027124,
+        "delta_Cu_RRR100_m": 2.5485187199321595e-07,
+        "delta_Cu_RRR100_um": 0.25485187199321596,
+        "nb_lambda_L_m": 4e-08,
+        "nb_lambda_L_nm": 40.0,
+        "n_attenuation_lengths_required": 36.73574174291494,
+        "thickness_Cu_300K_mm": 0.09393536702246291,
+        "thickness_Cu_RRR100_mm": 0.009362172552241197,
+        "thickness_Nb_bulk_um": 1.4694296697165976
+      },
+      "notes": "PIP-II frequency standard. Half of 1.3 GHz -> 64x signal power, 2.83x lower g_min."
+    },
+    {
+      "design_id": "D4_350MHz_1cell_1p8K",
+      "name": "Single-cell 350 MHz ESS/CERN Nb SRF (1.8 K, B_tot=0.15 T)",
+      "f_GHz": 0.35,
+      "L_over_R": 2.0,
+      "V_mult": 1.0,
+      "Q_emit": 10000000000.0,
+      "Q_det": 10000000000.0,
+      "T_sys_K": 1.8,
+      "T_sql_K": 0.01679735074648971,
+      "n_thermal_bose_einstein": 106.66053321105713,
+      "is_dilution_fridge_receiver": false,
+      "B_tot_T": 0.15,
+      "B_hetero_quad_per_mode_T": 0.10606601717798211,
+      "B_hetero_linear_worst_per_mode_T": 0.075,
+      "quench_safe": true,
+      "R_m": 0.3278357938148859,
+      "L_1cell_m": 0.6556715876297718,
+      "L_m": 0.6556715876297718,
+      "d_gap_m": 0.06556715876297718,
+      "V_eff_m3": 0.22138539946461266,
+      "U_stored_J": 1577.714290012486,
+      "U_stored_per_hetero_mode_J": 788.857145006243,
+      "P_diss_W": 346.9574936076803,
+      "P_diss_per_hetero_mode_W": 173.47874680384015,
+      "cryo_efficiency_W_per_W": 750.0,
+      "cryo_wall_plug_W": 260218.12020576023,
+      "receiver_dr_wall_plug_overhead_W": 0.0,
+      "cryo_total_wall_plug_W": 260218.12020576023,
+      "G_geom_abs": 0.976723406198464,
+      "t_int_s": 1000000.0,
+      "snr_req": 5.0,
+      "pll_bw_Hz": 0.001,
+      "dicke_bw_Hz": 1.0,
+      "E_gamma_J": 2.3191245510790274e-25,
+      "P_noise_coh_raw_1sigma_W": 2.4851682000000004e-29,
+      "P_noise_coh_W": 1.2425841000000002e-28,
+      "P_noise_pll_W": 3.9293959403104325e-27,
+      "P_noise_dicke_W": 1.2425841000000001e-25,
+      "P_1_photon_per_day_W": 2.684171934119245e-30,
+      "single_mode_ref_B0p15": {
+        "g_min_coherent_1uHz_GeVinv": 1.2227267883911945e-11,
+        "g_min_pll_1mHz_GeVinv": 2.8995421551990014e-11,
+        "g_min_dicke_1Hz_GeVinv": 6.875898025296438e-11,
+        "g_min_1_photon_per_day_GeVinv": 4.68760017588588e-12,
+        "P_det_at_CAST_W": 1.0548332857018936e-25,
+        "photons_per_day_at_CAST": 39298.275654164274,
+        "below_CAST_coherent": true,
+        "below_CAST_pll_1mHz": true,
+        "below_CAST_dicke_1Hz": false,
+        "below_CAST_1_per_day": true
+      },
+      "heterodyne_split": {
+        "B1_quad_T": 0.10606601717798211,
+        "B2_quad_T": 0.10606601717798211,
+        "g_factor_quad_emitter_rx_full": 1.4142135623730951,
+        "g_factor_quad_both_cavities": 1.681792830507429,
+        "g_factor_linear_worst_case_2x": 2.0,
+        "quad_emitter_rx_full": {
+          "g_min_coherent_1uHz_GeVinv": 1.729196807219725e-11,
+          "g_min_pll_1mHz_GeVinv": 4.100571840554942e-11,
+          "g_min_dicke_1Hz_GeVinv": 9.723988240868606e-11,
+          "g_min_1_photon_per_day_GeVinv": 6.629267743720318e-12,
+          "P_det_at_CAST_W": 2.637083214254734e-26,
+          "photons_per_day_at_CAST": 9824.568913541068,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        },
+        "linear_worst_case_2x": {
+          "B1_T": 0.075,
+          "B2_T": 0.075,
+          "g_min_coherent_1uHz_GeVinv": 2.445453576782389e-11,
+          "g_min_pll_1mHz_GeVinv": 5.799084310398003e-11,
+          "g_min_dicke_1Hz_GeVinv": 1.3751796050592875e-10,
+          "g_min_1_photon_per_day_GeVinv": 9.37520035177176e-12,
+          "photons_per_day_at_CAST": 2456.142228385267,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        }
+      },
+      "isolation_and_shielding": {
+        "isolation_margin_dB": 20.0,
+        "isolation_req_dB_vs_5sigma_coh": 324.4595047972696,
+        "isolation_req_dB_vs_1sigma_coh": 331.4492048406298,
+        "delta_Cu_300K_m": 3.484680615458431e-06,
+        "delta_Cu_300K_um": 3.4846806154584313,
+        "delta_Cu_RRR100_m": 3.473045589268887e-07,
+        "delta_Cu_RRR100_um": 0.34730455892688866,
+        "nb_lambda_L_m": 4e-08,
+        "nb_lambda_L_nm": 40.0,
+        "n_attenuation_lengths_required": 37.35478095132115,
+        "thickness_Cu_300K_mm": 0.13016948107576468,
+        "thickness_Cu_RRR100_mm": 0.012973485722109136,
+        "thickness_Nb_bulk_um": 1.4941912380528461
+      },
+      "notes": "ESS/CERN low-frequency standard. ~2608x signal power, ~7.15x lower g_min vs 1.3 GHz."
+    },
+    {
+      "design_id": "D5_650MHz_1cell_JPA_50mK",
+      "name": "Single-cell 650 MHz Nb SRF + Dilution Fridge JPA/TWPA (50 mK rx, 1.8 K tx)",
+      "f_GHz": 0.65,
+      "L_over_R": 2.0,
+      "V_mult": 1.0,
+      "Q_emit": 10000000000.0,
+      "Q_det": 10000000000.0,
+      "T_sys_K": 0.05,
+      "T_sql_K": 0.03119507995776661,
+      "n_thermal_bose_einstein": 1.1544744529179762,
+      "is_dilution_fridge_receiver": true,
+      "B_tot_T": 0.15,
+      "B_hetero_quad_per_mode_T": 0.10606601717798211,
+      "B_hetero_linear_worst_per_mode_T": 0.075,
+      "quench_safe": true,
+      "R_m": 0.17652696590032319,
+      "L_1cell_m": 0.35305393180064637,
+      "L_m": 0.35305393180064637,
+      "d_gap_m": 0.03530539318006464,
+      "V_eff_m3": 0.03456312790913161,
+      "U_stored_J": 246.31588596917734,
+      "U_stored_per_hetero_mode_J": 123.15794298458867,
+      "P_diss_W": 100.59714311701973,
+      "P_diss_per_hetero_mode_W": 50.29857155850986,
+      "cryo_efficiency_W_per_W": 750.0,
+      "cryo_wall_plug_W": 75447.8573377648,
+      "receiver_dr_wall_plug_overhead_W": 15000.0,
+      "cryo_total_wall_plug_W": 90447.8573377648,
+      "G_geom_abs": 0.976723406198464,
+      "t_int_s": 1000000.0,
+      "snr_req": 5.0,
+      "pll_bw_Hz": 0.001,
+      "dicke_bw_Hz": 1.0,
+      "E_gamma_J": 4.306945594861051e-25,
+      "P_noise_coh_raw_1sigma_W": 6.903245000000001e-31,
+      "P_noise_coh_W": 3.451622500000001e-30,
+      "P_noise_pll_W": 1.0914988723084533e-28,
+      "P_noise_dicke_W": 3.4516225e-27,
+      "P_1_photon_per_day_W": 4.9848907347928835e-30,
+      "single_mode_ref_B0p15": {
+        "g_min_coherent_1uHz_GeVinv": 1.2633444313954977e-11,
+        "g_min_pll_1mHz_GeVinv": 2.995861765805358e-11,
+        "g_min_dicke_1Hz_GeVinv": 7.104307817227922e-11,
+        "g_min_1_photon_per_day_GeVinv": 1.3849364908980506e-11,
+        "P_det_at_CAST_W": 2.571058461802445e-27,
+        "photons_per_day_at_CAST": 515.770274332657,
+        "below_CAST_coherent": true,
+        "below_CAST_pll_1mHz": true,
+        "below_CAST_dicke_1Hz": false,
+        "below_CAST_1_per_day": true
+      },
+      "heterodyne_split": {
+        "B1_quad_T": 0.10606601717798211,
+        "B2_quad_T": 0.10606601717798211,
+        "g_factor_quad_emitter_rx_full": 1.4142135623730951,
+        "g_factor_quad_both_cavities": 1.681792830507429,
+        "g_factor_linear_worst_case_2x": 2.0,
+        "quad_emitter_rx_full": {
+          "g_min_coherent_1uHz_GeVinv": 1.786638828828039e-11,
+          "g_min_pll_1mHz_GeVinv": 4.236788340196946e-11,
+          "g_min_dicke_1Hz_GeVinv": 1.0047008466396927e-10,
+          "g_min_1_photon_per_day_GeVinv": 1.9585959684534257e-11,
+          "P_det_at_CAST_W": 6.427646154506113e-28,
+          "photons_per_day_at_CAST": 128.94256858316425,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        },
+        "linear_worst_case_2x": {
+          "B1_T": 0.075,
+          "B2_T": 0.075,
+          "g_min_coherent_1uHz_GeVinv": 2.5266888627909954e-11,
+          "g_min_pll_1mHz_GeVinv": 5.991723531610716e-11,
+          "g_min_dicke_1Hz_GeVinv": 1.4208615634455844e-10,
+          "g_min_1_photon_per_day_GeVinv": 2.769872981796101e-11,
+          "photons_per_day_at_CAST": 32.23564214579106,
+          "below_CAST_coherent": true,
+          "below_CAST_1_per_day": true
+        }
+      },
+      "isolation_and_shielding": {
+        "isolation_margin_dB": 20.0,
+        "isolation_req_dB_vs_5sigma_coh": 334.64562355909084,
+        "isolation_req_dB_vs_1sigma_coh": 341.6353236024511,
+        "delta_Cu_300K_m": 2.5570564950027125e-06,
+        "delta_Cu_300K_um": 2.5570564950027124,
+        "delta_Cu_RRR100_m": 2.5485187199321595e-07,
+        "delta_Cu_RRR100_um": 0.25485187199321596,
+        "nb_lambda_L_m": 4e-08,
+        "nb_lambda_L_nm": 40.0,
+        "n_attenuation_lengths_required": 38.52750121214299,
+        "thickness_Cu_300K_mm": 0.0985169972107351,
+        "thickness_Cu_RRR100_mm": 0.009818805807135537,
+        "thickness_Nb_bulk_um": 1.5411000484857196
+      },
+      "notes": "Emitter stays at 1.8 K; receiver cooled to 50 mK (SQL hbar*omega/k_B = 31.2 mK). Adds ~15 kW typical DR wall-plug overhead on receiver only."
+    }
+  ],
+  "microphonics_detuning": {
+    "Q": 10000000000.0,
+    "df_rms_grid_Hz": [
+      0.005,
+      0.00818946853477032,
+      0.013413478976398628,
+      0.021969852803803955,
+      0.0359842836500576,
+      0.05893843173967937,
+      0.0965348864441625,
+      0.15811388300841897,
+      0.2589737339615605,
+      0.4241714491220362,
+      0.694747747186569,
+      1.1379229630373942,
+      1.8637968601574695,
+      3.052701148292665,
+      5.0
+    ],
+    "curves": {
+      "1300MHz": {
+        "f_GHz": 1.3,
+        "f_Hz": 1300000000.0,
+        "Q": 10000000000.0,
+        "df_half_Hz": 0.065,
+        "df_half_mHz": 65.0,
+        "points": [
+          {
+            "df_rms_Hz": 0.005,
+            "eta_detune_single_cavity": 0.9941176470588236,
+            "eta_detune_pair_uncorrelated": 0.9882698961937717,
+            "loss_dB_single_cavity": 0.025622167646003807
+          },
+          {
+            "df_rms_Hz": 0.00818946853477032,
+            "eta_detune_single_cavity": 0.9843741048982674,
+            "eta_detune_pair_uncorrelated": 0.9689923783942651,
+            "loss_dB_single_cavity": 0.06839819438668601
+          },
+          {
+            "df_rms_Hz": 0.013413478976398628,
+            "eta_detune_single_cavity": 0.95915445449155,
+            "eta_detune_pair_uncorrelated": 0.9199772675709829,
+            "loss_dB_single_cavity": 0.18111451919861413
+          },
+          {
+            "df_rms_Hz": 0.021969852803803955,
+            "eta_detune_single_cavity": 0.8974707280271473,
+            "eta_detune_pair_uncorrelated": 0.8054537076655779,
+            "loss_dB_single_cavity": 0.4697970750017311
+          },
+          {
+            "df_rms_Hz": 0.0359842836500576,
+            "eta_detune_single_cavity": 0.7654167612917341,
+            "eta_detune_pair_uncorrelated": 0.5858628184663275,
+            "loss_dB_single_cavity": 1.1610203171590059
+          },
+          {
+            "df_rms_Hz": 0.05893843173967937,
+            "eta_detune_single_cavity": 0.5487911909882552,
+            "eta_detune_pair_uncorrelated": 0.3011717713063076,
+            "loss_dB_single_cavity": 2.6059286839440983
+          },
+          {
+            "df_rms_Hz": 0.0965348864441625,
+            "eta_detune_single_cavity": 0.3119466108473257,
+            "eta_detune_pair_uncorrelated": 0.09731068801913287,
+            "loss_dB_single_cavity": 5.059197284125262
+          },
+          {
+            "df_rms_Hz": 0.15811388300841897,
+            "eta_detune_single_cavity": 0.14456800684345594,
+            "eta_detune_pair_uncorrelated": 0.020899908602689525,
+            "loss_dB_single_cavity": 8.399278065481665
+          },
+          {
+            "df_rms_Hz": 0.2589737339615605,
+            "eta_detune_single_cavity": 0.05926298319748468,
+            "eta_detune_pair_uncorrelated": 0.0035121011774653516,
+            "loss_dB_single_cavity": 12.272164906623013
+          },
+          {
+            "df_rms_Hz": 0.4241714491220362,
+            "eta_detune_single_cavity": 0.022943699042017016,
+            "eta_detune_pair_uncorrelated": 0.0005264133257306525,
+            "loss_dB_single_cavity": 16.3933656271943
+          },
+          {
+            "df_rms_Hz": 0.694747747186569,
+            "eta_detune_single_cavity": 0.008677356596472532,
+            "eta_detune_pair_uncorrelated": 7.529651750234536e-05,
+            "loss_dB_single_cavity": 20.61612554824546
+          },
+          {
+            "df_rms_Hz": 1.1379229630373942,
+            "eta_detune_single_cavity": 0.0032522674062641513,
+            "eta_detune_pair_uncorrelated": 1.057724328184815e-05,
+            "loss_dB_single_cavity": 24.878137532715424
+          },
+          {
+            "df_rms_Hz": 1.8637968601574695,
+            "eta_detune_single_cavity": 0.001214791274661405,
+            "eta_detune_pair_uncorrelated": 1.475717840993481e-06,
+            "loss_dB_single_cavity": 29.154983360985316
+          },
+          {
+            "df_rms_Hz": 3.052701148292665,
+            "eta_detune_single_cavity": 0.0004531701331260678,
+            "eta_detune_pair_uncorrelated": 2.0536316955749802e-07,
+            "loss_dB_single_cavity": 33.43738720710601
+          },
+          {
+            "df_rms_Hz": 5.0,
+            "eta_detune_single_cavity": 0.00016897144382599342,
+            "eta_detune_pair_uncorrelated": 2.8551348828640848e-08,
+            "loss_dB_single_cavity": 37.72186684952524
+          }
+        ]
+      },
+      "650MHz": {
+        "f_GHz": 0.65,
+        "f_Hz": 650000000.0,
+        "Q": 10000000000.0,
+        "df_half_Hz": 0.0325,
+        "df_half_mHz": 32.5,
+        "points": [
+          {
+            "df_rms_Hz": 0.005,
+            "eta_detune_single_cavity": 0.9768786127167631,
+            "eta_detune_pair_uncorrelated": 0.9542918239834277,
+            "loss_dB_single_cavity": 0.10159398515121822
+          },
+          {
+            "df_rms_Hz": 0.00818946853477032,
+            "eta_detune_single_cavity": 0.9402952405192312,
+            "eta_detune_pair_uncorrelated": 0.8841551393431188,
+            "loss_dB_single_cavity": 0.26735762148906117
+          },
+          {
+            "df_rms_Hz": 0.013413478976398628,
+            "eta_detune_single_cavity": 0.8544526951569922,
+            "eta_detune_pair_uncorrelated": 0.7300894082610478,
+            "loss_dB_single_cavity": 0.6831197601049727
+          },
+          {
+            "df_rms_Hz": 0.021969852803803955,
+            "eta_detune_single_cavity": 0.6863559885625652,
+            "eta_detune_pair_uncorrelated": 0.47108454303569613,
+            "loss_dB_single_cavity": 1.6345057267862515
+          },
+          {
+            "df_rms_Hz": 0.0359842836500576,
+            "eta_detune_single_cavity": 0.44925422674915244,
+            "eta_detune_pair_uncorrelated": 0.20182936025197887,
+            "loss_dB_single_cavity": 3.4750782819740147
+          },
+          {
+            "df_rms_Hz": 0.05893843173967937,
+            "eta_detune_single_cavity": 0.23316835020396362,
+            "eta_detune_pair_uncorrelated": 0.05436747953683822,
+            "loss_dB_single_cavity": 6.32330400159213
+          },
+          {
+            "df_rms_Hz": 0.0965348864441625,
+            "eta_detune_single_cavity": 0.10180492983371411,
+            "eta_detune_pair_uncorrelated": 0.010364243738447455,
+            "loss_dB_single_cavity": 9.92231191078438
+          },
+          {
+            "df_rms_Hz": 0.15811388300841897,
+            "eta_detune_single_cavity": 0.040537299112497004,
+            "eta_detune_pair_uncorrelated": 0.0016432726193360504,
+            "loss_dB_single_cavity": 13.921451905126238
+          },
+          {
+            "df_rms_Hz": 0.2589737339615605,
+            "eta_detune_single_cavity": 0.015504895573771552,
+            "eta_detune_pair_uncorrelated": 0.00024040178675356066,
+            "loss_dB_single_cavity": 18.095311544113375
+          },
+          {
+            "df_rms_Hz": 0.4241714491220362,
+            "eta_detune_single_cavity": 0.005836355447674514,
+            "eta_detune_pair_uncorrelated": 3.406304491159998e-05,
+            "loss_dB_single_cavity": 22.338582664251184
+          },
+          {
+            "df_rms_Hz": 0.694747747186569,
+            "eta_detune_single_cavity": 0.002183549728850659,
+            "eta_detune_pair_uncorrelated": 4.767889418363786e-06,
+            "loss_dB_single_cavity": 26.60836912870416
+          },
+          {
+            "df_rms_Hz": 1.1379229630373942,
+            "eta_detune_single_cavity": 0.0008150549340131923,
+            "eta_detune_pair_uncorrelated": 6.643145454592492e-07,
+            "loss_dB_single_cavity": 30.888131191927947
+          },
+          {
+            "df_rms_Hz": 1.8637968601574695,
+            "eta_detune_single_cavity": 0.00030397476808734355,
+            "eta_detune_pair_uncorrelated": 9.24006596337543e-08,
+            "loss_dB_single_cavity": 35.17162464204465
+          },
+          {
+            "df_rms_Hz": 3.052701148292665,
+            "eta_detune_single_cavity": 0.0001133310519674475,
+            "eta_detune_pair_uncorrelated": 1.2843927340048288e-08,
+            "loss_dB_single_cavity": 39.45651079982592
+          },
+          {
+            "df_rms_Hz": 5.0,
+            "eta_detune_single_cavity": 4.224821501291571e-05,
+            "eta_detune_pair_uncorrelated": 1.7849116717775563e-09,
+            "loss_dB_single_cavity": 43.74191635268539
+          }
+        ]
+      },
+      "350MHz": {
+        "f_GHz": 0.35,
+        "f_Hz": 350000000.0,
+        "Q": 10000000000.0,
+        "df_half_Hz": 0.0175,
+        "df_half_mHz": 17.5,
+        "points": [
+          {
+            "df_rms_Hz": 0.005,
+            "eta_detune_single_cavity": 0.9245283018867924,
+            "eta_detune_pair_uncorrelated": 0.8547525809896759,
+            "loss_dB_single_cavity": 0.34079789572275426
+          },
+          {
+            "df_rms_Hz": 0.00818946853477032,
+            "eta_detune_single_cavity": 0.8203475225064362,
+            "eta_detune_pair_uncorrelated": 0.6729700576824478,
+            "loss_dB_single_cavity": 0.8600212916035286
+          },
+          {
+            "df_rms_Hz": 0.013413478976398628,
+            "eta_detune_single_cavity": 0.6299218516427434,
+            "eta_detune_pair_uncorrelated": 0.39680153917702243,
+            "loss_dB_single_cavity": 2.007133259519851
+          },
+          {
+            "df_rms_Hz": 0.021969852803803955,
+            "eta_detune_single_cavity": 0.38818673562676975,
+            "eta_detune_pair_uncorrelated": 0.15068894171656763,
+            "loss_dB_single_cavity": 4.109593085728995
+          },
+          {
+            "df_rms_Hz": 0.0359842836500576,
+            "eta_detune_single_cavity": 0.19127251825547828,
+            "eta_detune_pair_uncorrelated": 0.03658517623979227,
+            "loss_dB_single_cavity": 7.183474242611063
+          },
+          {
+            "df_rms_Hz": 0.05893843173967937,
+            "eta_detune_single_cavity": 0.08101875994728913,
+            "eta_detune_pair_uncorrelated": 0.006564039463396462,
+            "loss_dB_single_cavity": 10.914144083033934
+          },
+          {
+            "df_rms_Hz": 0.0965348864441625,
+            "eta_detune_single_cavity": 0.031817407288978784,
+            "eta_detune_pair_uncorrelated": 0.0010123474065927604,
+            "loss_dB_single_cavity": 14.97335212683332
+          },
+          {
+            "df_rms_Hz": 0.15811388300841897,
+            "eta_detune_single_cavity": 0.012101753519387502,
+            "eta_detune_pair_uncorrelated": 0.00014645243824400777,
+            "loss_dB_single_cavity": 19.171516967398997
+          },
+          {
+            "df_rms_Hz": 0.2589737339615605,
+            "eta_detune_single_cavity": 0.0045455459703331435,
+            "eta_detune_pair_uncorrelated": 2.0661988168411878e-05,
+            "loss_dB_single_cavity": 23.4241394573959
+          },
+          {
+            "df_rms_Hz": 0.4241714491220362,
+            "eta_detune_single_cavity": 0.0016992396504553365,
+            "eta_detune_pair_uncorrelated": 2.887415389679574e-06,
+            "loss_dB_single_cavity": 27.697453665513976
+          },
+          {
+            "df_rms_Hz": 0.694747747186569,
+            "eta_detune_single_cavity": 0.000634083331432263,
+            "eta_detune_pair_uncorrelated": 4.02061671200237e-07,
+            "loss_dB_single_cavity": 31.978536632491487
+          },
+          {
+            "df_rms_Hz": 1.1379229630373942,
+            "eta_detune_single_cavity": 0.00023645454781153887,
+            "eta_detune_pair_uncorrelated": 5.591075318075932e-08,
+            "loss_dB_single_cavity": 36.26252328633279
+          },
+          {
+            "df_rms_Hz": 1.8637968601574695,
+            "eta_detune_single_cavity": 8.815372317862097e-05,
+            "eta_detune_pair_uncorrelated": 7.771078910252936e-09,
+            "loss_dB_single_cavity": 40.54759340519695
+          },
+          {
+            "df_rms_Hz": 3.052701148292665,
+            "eta_detune_single_cavity": 3.286194354935376e-05,
+            "eta_detune_pair_uncorrelated": 1.079907333840913e-09,
+            "loss_dB_single_cavity": 44.83306754723273
+          },
+          {
+            "df_rms_Hz": 5.0,
+            "eta_detune_single_cavity": 1.2249849939338242e-05,
+            "eta_detune_pair_uncorrelated": 1.5005882353630513e-10,
+            "loss_dB_single_cavity": 49.11869231374267
+          }
+        ]
+      }
+    }
+  },
+  "self_tests": {
+    "quench_guard_all_5_designs": {
+      "passed": true,
+      "max_B_tot_T": 0.15,
+      "B_operating_cap_T": 0.15,
+      "B_sh_T": 0.2
+    },
+    "exact_omega_minus_6_scaling_law": {
+      "passed": true,
+      "P_det_650_over_1300": 64.0,
+      "expected": 64.0,
+      "abs_err": 0.0,
+      "g_min_1300_over_650": 2.82842712474619,
+      "P_det_350_over_1300": 2625.740771277276,
+      "g_min_1300_over_350": 7.158350543755778
+    },
+    "stored_energy_and_wall_loss_1p3GHz": {
+      "passed": true,
+      "R_cm": 8.826348295016158,
+      "L_cm": 17.652696590032317,
+      "V_m3": 0.004320390988641451,
+      "U_stored_J": 30.789485746147168,
+      "U_expected_range_J": [
+        28.0,
+        34.0
+      ],
+      "P_diss_W": 25.14928577925493,
+      "P_diss_expected_range_W": [
+        22.0,
+        28.0
+      ]
+    },
+    "isolation_above_240dB_all_5_designs": {
+      "passed": true,
+      "min_isolation_dB": 313.0619986381384,
+      "max_isolation_dB": 334.64562355909084,
+      "threshold_dB": 240.0
+    }
+  }
+}
